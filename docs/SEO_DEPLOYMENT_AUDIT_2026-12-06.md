@@ -31,3 +31,16 @@ The source repository already contains robots and sitemap assets, so creating du
 
 ## Explicitly out of scope
 No changes to Netopia, payment webhooks, invoices, Supabase data/RLS/auth, customer/order data, cart or checkout logic, production hosting settings, or deployment.
+
+## Additional build-pipeline findings (confirmed from source)
+- `index.html` intentionally contains Figma placeholders: `<!-- figma:lang -->` and `<!-- figma:title -->`.
+- `vite.figma.config.ts` loads `.figma/make/site.json` and replaces those placeholders during the Figma-specific build.
+- The package's default `build` command uses `vite.figma.config.ts`.
+- The separate `build:seo` command runs `vite build` with the default `vite.config.ts`, then Playwright prerendering. It does **not** use the Figma-specific config. Therefore this command does not apply the Figma language/title placeholder transformation. It also must not be assumed to reproduce the Figma Make published artifact.
+- The standard `vite.config.ts` does include React and Tailwind and optionally replaces the canonical site host via `VITE_SITE_URL`.
+- The Figma-specific config includes the site configuration plugin; it emits a generated `robots.txt` only when `.figma/make/site.json` sets `robots.index=false`. Current site config omits that property, so this plugin itself emits no robots file. The repository's `public/robots.txt` is a separate asset.
+- The sitemap generator optionally fetches blog slugs from Supabase using the public anon key and can add Unsplash photo URLs as `/produs/unsplash-...` entries. The current generator defaults to zero Unsplash entries unless explicitly passed `--unsplash=N`. Do not add Unsplash-only entries to a production sitemap unless those URLs are genuine, indexable product landing pages.
+- The previous audit's 56 sitemap URLs came from the existing checked-in XML; the generator's default output and the checked-in sitemap may therefore differ.
+
+## Revised conclusion
+The live discrepancy cannot yet be attributed to one cause. The source has both a Figma-specific build path and a separate SEO/prerender build path, and the SEO build does not preserve the Figma placeholder processing. The next step is to identify how Figma Make imports/publishes GitHub changes and to build a non-production preview with the correct config. Do not change the live host or DNS as part of this step.
