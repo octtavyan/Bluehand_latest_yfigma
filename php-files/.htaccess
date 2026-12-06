@@ -1,0 +1,43 @@
+# BlueHand Canvas API - .htaccess Configuration
+# Upload to: /var/www/html/api/.htaccess (or /public_html/api/.htaccess)
+
+# Enable RewriteEngine
+RewriteEngine On
+
+# CORS Headers for all responses
+Header always set Access-Control-Allow-Origin "*"
+Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
+
+# Handle OPTIONS preflight requests
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ $1 [R=200,L]
+
+# ==========================================
+# IMPORTANT: Rewrite URLs without .php extension
+# ==========================================
+# This allows: /api/paintings → /api/paintings.php
+# This allows: /api/orders → /api/orders.php
+# This allows: /api/auth/login → /api/auth/login.php
+
+# If the requested file exists with .php extension, serve it
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*)$ $1.php [L,QSA]
+
+# Special handling for auth subdirectory
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^auth/(.*)$ auth/$1.php [L,QSA]
+
+# Set default charset
+AddDefaultCharset UTF-8
+
+# Set PHP settings (optional)
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 20M
+    php_value post_max_size 20M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+</IfModule>

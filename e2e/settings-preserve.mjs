@@ -1,0 +1,27 @@
+import { readFileSync } from 'node:fs';
+import { Hono } from '/workspaces/default/code/node_modules/.pnpm/hono@4.3.11/node_modules/hono/dist/index.js';
+const src = readFileSync('src/app/supabase/functions/server/index.tsx', 'utf8');
+const grab = (route) => {
+  const start = src.indexOf(`app.post("/make-server-bbc0c500/${route}"`);
+  const end = src.indexOf('\n});', start) + 4;
+  return src.slice(start, end);
+};
+const store = new Map();
+const kv = { get: async (k) => store.get(k), set: async (k, v) => void store.set(k, v) };
+const app = new Hono();
+new Function('app', 'kv', (grab('cloudinary/settings') + grab('unsplash/settings')).replaceAll(' as Record<string, unknown> | null', ''))(app, kv);
+const post = (p, b) => app.request(`/make-server-bbc0c500/${p}`, { method: 'POST', body: JSON.stringify(b), headers: { 'Content-Type': 'application/json' } });
+let fail = 0;
+const check = (n, ok) => { console.log(ok ? 'PASS' : 'FAIL', n); if (!ok) fail++; };
+await post('cloudinary/settings', { cloudName: 'a', apiKey: 'SECRET' });
+await post('cloudinary/settings', { cloudName: 'b', apiKey: '' });
+check('cloudinary keeps key on empty', store.get('cloudinary_settings').apiKey === 'SECRET' && store.get('cloudinary_settings').cloudName === 'b');
+await post('cloudinary/settings', { cloudName: 'c', apiKey: 'NEW' });
+check('cloudinary overwrites with new key', store.get('cloudinary_settings').apiKey === 'NEW');
+await post('unsplash/settings', { accessKey: 'UK' });
+await post('unsplash/settings', { accessKey: '', randomImageCount: 5 });
+const u = store.get('unsplash_settings');
+check('unsplash keeps key + isConfigured', u.accessKey === 'UK' && u.isConfigured === true && u.randomImageCount === 5);
+await post('unsplash/settings', { accessKey: 'UK2' });
+check('unsplash overwrites with new key', store.get('unsplash_settings').accessKey === 'UK2');
+process.exit(fail ? 1 : 0);

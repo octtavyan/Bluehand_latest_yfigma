@@ -1,0 +1,105 @@
+src/app/components/ScrollbarFade.tsx(9,21): error TS2554: Expected 1 arguments, but got 0.
+src/app/context/AdminContext.tsx(488,51): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+src/app/context/AdminContext.tsx(501,7): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+src/app/context/CartContext.tsx(305,46): error TS2339: Property 'availableSizes' does not exist on type 'Product'.
+src/app/context/CartContext.tsx(305,91): error TS2339: Property 'availableSizes' does not exist on type 'Product'.
+src/app/context/CartContext.tsx(332,40): error TS2339: Property 'sizes' does not exist on type 'Product'.
+src/app/context/CartContext.tsx(332,76): error TS2339: Property 'sizes' does not exist on type 'Product'.
+src/app/context/CartContext.tsx(334,39): error TS2339: Property 'sizes' does not exist on type 'Product'.
+src/app/context/CartContext.tsx(335,64): error TS2339: Property 'sizes' does not exist on type 'Product'.
+src/app/context/admin/catalogActions.ts(21,16): error TS2345: Argument of type '(prev: CanvasSize[]) => (CanvasSize | null)[]' is not assignable to parameter of type 'SetStateAction<CanvasSize[]>'.
+  Type '(prev: CanvasSize[]) => (CanvasSize | null)[]' is not assignable to type '(prevState: CanvasSize[]) => CanvasSize[]'.
+    Type '(CanvasSize | null)[]' is not assignable to type 'CanvasSize[]'.
+      Type 'CanvasSize | null' is not assignable to type 'CanvasSize'.
+        Type 'null' is not assignable to type 'CanvasSize'.
+src/app/context/admin/catalogActions.ts(37,16): error TS2345: Argument of type '(prev: CanvasSize[]) => (CanvasSize | null)[]' is not assignable to parameter of type 'SetStateAction<CanvasSize[]>'.
+  Type '(prev: CanvasSize[]) => (CanvasSize | null)[]' is not assignable to type '(prevState: CanvasSize[]) => CanvasSize[]'.
+    Type '(CanvasSize | null)[]' is not assignable to type 'CanvasSize[]'.
+      Type 'CanvasSize | null' is not assignable to type 'CanvasSize'.
+        Type 'null' is not assignable to type 'CanvasSize'.
+src/app/context/admin/catalogActions.ts(73,21): error TS2345: Argument of type '(prev: FrameType[]) => (FrameType | null)[]' is not assignable to parameter of type 'SetStateAction<FrameType[]>'.
+  Type '(prev: FrameType[]) => (FrameType | null)[]' is not assignable to type '(prevState: FrameType[]) => FrameType[]'.
+    Type '(FrameType | null)[]' is not assignable to type 'FrameType[]'.
+      Type 'FrameType | null' is not assignable to type 'FrameType'.
+        Type 'null' is not assignable to type 'FrameType'.
+src/app/context/admin/catalogActions.ts(89,21): error TS2345: Argument of type '(prev: FrameType[]) => (boolean | FrameType)[]' is not assignable to parameter of type 'SetStateAction<FrameType[]>'.
+  Type '(prev: FrameType[]) => (boolean | FrameType)[]' is not assignable to type '(prevState: FrameType[]) => FrameType[]'.
+    Type '(boolean | FrameType)[]' is not assignable to type 'FrameType[]'.
+      Type 'boolean | FrameType' is not assignable to type 'FrameType'.
+        Type 'boolean' is not assignable to type 'FrameType'.
+src/app/context/admin/catalogActions.ts(132,21): error TS2345: Argument of type '(prev: CategoryData[]) => (Category | null)[]' is not assignable to parameter of type 'SetStateAction<CategoryData[]>'.
+  Type '(prev: CategoryData[]) => (Category | null)[]' is not assignable to type '(prevState: CategoryData[]) => CategoryData[]'.
+    Type '(Category | null)[]' is not assignable to type 'CategoryData[]'.
+      Type 'Category | null' is not assignable to type 'CategoryData'.
+        Type 'null' is not assignable to type 'CategoryData'.
+src/app/context/admin/catalogActions.ts(150,21): error TS2345: Argument of type '(prev: CategoryData[]) => (boolean | CategoryData)[]' is not assignable to parameter of type 'SetStateAction<CategoryData[]>'.
+  Type '(prev: CategoryData[]) => (boolean | CategoryData)[]' is not assignable to type '(prevState: CategoryData[]) => CategoryData[]'.
+    Type '(boolean | CategoryData)[]' is not assignable to type 'CategoryData[]'.
+      Type 'boolean | CategoryData' is not assignable to type 'CategoryData'.
+        Type 'boolean' is not assignable to type 'CategoryData'.
+src/app/context/admin/catalogActions.ts(193,24): error TS2345: Argument of type '(prev: SubcategoryData[]) => (Subcategory | null)[]' is not assignable to parameter of type 'SetStateAction<SubcategoryData[]>'.
+  Type '(prev: SubcategoryData[]) => (Subcategory | null)[]' is not assignable to type '(prevState: SubcategoryData[]) => SubcategoryData[]'.
+    Type '(Subcategory | null)[]' is not assignable to type 'SubcategoryData[]'.
+      Type 'Subcategory | null' is not assignable to type 'SubcategoryData'.
+        Type 'null' is not assignable to type 'SubcategoryData'.
+src/app/context/admin/catalogActions.ts(211,24): error TS2345: Argument of type '(prev: SubcategoryData[]) => (boolean | SubcategoryData)[]' is not assignable to parameter of type 'SetStateAction<SubcategoryData[]>'.
+  Type '(prev: SubcategoryData[]) => (boolean | SubcategoryData)[]' is not assignable to type '(prevState: SubcategoryData[]) => SubcategoryData[]'.
+    Type '(boolean | SubcategoryData)[]' is not assignable to type 'SubcategoryData[]'.
+      Type 'boolean | SubcategoryData' is not assignable to type 'SubcategoryData'.
+        Type 'boolean' is not assignable to type 'SubcategoryData'.
+src/app/context/admin/catalogActions.ts(245,21): error TS2345: Argument of type '(prev: HeroSlide[]) => (HeroSlide | null)[]' is not assignable to parameter of type 'SetStateAction<HeroSlide[]>'.
+  Type '(prev: HeroSlide[]) => (HeroSlide | null)[]' is not assignable to type '(prevState: HeroSlide[]) => HeroSlide[]'.
+    Type '(HeroSlide | null)[]' is not assignable to type 'HeroSlide[]'.
+      Type 'HeroSlide | null' is not assignable to type 'HeroSlide'.
+        Type 'null' is not assignable to type 'HeroSlide'.
+src/app/context/admin/catalogActions.ts(257,21): error TS2345: Argument of type '(prev: HeroSlide[]) => (HeroSlide | null)[]' is not assignable to parameter of type 'SetStateAction<HeroSlide[]>'.
+  Type '(prev: HeroSlide[]) => (HeroSlide | null)[]' is not assignable to type '(prevState: HeroSlide[]) => HeroSlide[]'.
+    Type '(HeroSlide | null)[]' is not assignable to type 'HeroSlide[]'.
+      Type 'HeroSlide | null' is not assignable to type 'HeroSlide'.
+        Type 'null' is not assignable to type 'HeroSlide'.
+src/app/context/admin/catalogActions.ts(284,20): error TS2345: Argument of type '(prev: BlogPost[]) => (BlogPost | null)[]' is not assignable to parameter of type 'SetStateAction<BlogPost[]>'.
+  Type '(prev: BlogPost[]) => (BlogPost | null)[]' is not assignable to type '(prevState: BlogPost[]) => BlogPost[]'.
+    Type '(BlogPost | null)[]' is not assignable to type 'BlogPost[]'.
+      Type 'BlogPost | null' is not assignable to type 'BlogPost'.
+        Type 'null' is not assignable to type 'BlogPost'.
+src/app/context/admin/loadData.ts(241,32): error TS2367: This comparison appears to be unintentional because the types '"painting" | "personalized"' and '"placeholder"' have no overlap.
+src/app/hooks/useNotifications.tsx(161,24): error TS2339: Property 'author' does not exist on type 'OrderNote'.
+src/app/hooks/useNotifications.tsx(181,29): error TS2339: Property 'author' does not exist on type 'OrderNote'.
+src/app/hooks/useNotifications.tsx(195,25): error TS2339: Property 'author' does not exist on type 'OrderNote'.
+src/app/pages/CartPage.tsx(60,49): error TS2339: Property 'availableSizes' does not exist on type 'Product'.
+src/app/pages/CartPage.tsx(60,81): error TS2339: Property 'sizes' does not exist on type 'Product'.
+src/app/pages/CartPage.tsx(60,117): error TS2339: Property 'sizes' does not exist on type 'Product'.
+src/app/pages/CartPage.tsx(113,54): error TS2339: Property 'orientation' does not exist on type 'Product'.
+src/app/pages/CheckoutPage.tsx(208,76): error TS18048: 'item.customization' is possibly 'undefined'.
+src/app/pages/CheckoutPage.tsx(236,39): error TS2339: Property 'unsplashData' does not exist on type 'Product'.
+src/app/pages/CheckoutPage.tsx(390,37): error TS2741: Property 'paymentStatus' is missing in type '{ clientId: string; clientName: string; clientEmail: string; clientPhone: string; address: string; city: string; county: string; postalCode: string; canvasItems: ({ type: 'personalized'; originalImage: string; ... 11 more ...; unsplashUrl?: undefined; } | { ...; })[]; ... 10 more ...; companyAddress: string; }' but required in type 'Omit<OrderItem, "id" | "orderDate" | "status" | "statusHistory">'.
+src/app/pages/CheckoutPage.tsx(485,31): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'SetStateAction<string>'.
+src/app/pages/ProductDetailPage.tsx(13,11): error TS2339: Property 'paintings' does not exist on type 'AdminContextType'.
+src/app/pages/ProductDetailPage.tsx(23,40): error TS18048: 'id' is possibly 'undefined'.
+src/app/pages/ProductDetailPage.tsx(90,72): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/app/pages/ProductDetailPage.tsx(95,14): error TS7006: Parameter 'sizeId' implicitly has an 'any' type.
+src/app/pages/ProductDetailPage.tsx(112,18): error TS7006: Parameter 'size' implicitly has an 'any' type.
+src/app/pages/ProductDetailPage.tsx(235,48): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/app/pages/ProductDetailPage.tsx(386,40): error TS7006: Parameter 'size' implicitly has an 'any' type.
+src/app/pages/ProductDetailPage.tsx(386,46): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/app/pages/ProductDetailPage.tsx(604,43): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/app/pages/admin/AdminOrderDetailPage.tsx(808,32): error TS18048: 'sizeData.discount' is possibly 'undefined'.
+src/app/pages/admin/AdminOrderDetailPage.tsx(809,43): error TS18048: 'sizeData.discount' is possibly 'undefined'.
+src/app/pages/admin/AdminOrderDetailPage.tsx(831,43): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'SetStateAction<string>'.
+  Type 'undefined' is not assignable to type 'SetStateAction<string>'.
+src/app/pages/admin/AdminOrderDetailPage.tsx(866,54): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+src/app/pages/admin/AdminOrderDetailPage.tsx(874,43): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'SetStateAction<string>'.
+  Type 'undefined' is not assignable to type 'SetStateAction<string>'.
+src/app/pages/admin/AdminOrderDetailPage.tsx(924,52): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+src/app/pages/admin/AdminOrdersPage.tsx(165,33): error TS2339: Property 'deliveryCity' does not exist on type 'OrderItem'.
+src/app/pages/admin/AdminOrdersPage.tsx(166,35): error TS2339: Property 'deliveryCounty' does not exist on type 'OrderItem'.
+src/app/pages/admin/AdminOrdersPage.tsx(857,9): error TS2322: Type 'OrderStatus | null' is not assignable to type 'OrderStatus | undefined'.
+  Type 'null' is not assignable to type 'OrderStatus | undefined'.
+src/app/pages/admin/AdminUnsplashPage.tsx(89,18): error TS2322: Type '{ title: string; children: Element; }' is not assignable to type 'IntrinsicAttributes & AdminLayoutProps'.
+  Property 'title' does not exist on type 'IntrinsicAttributes & AdminLayoutProps'.
+src/app/pages/admin/AdminUsersPage.tsx(40,7): error TS2322: Type 'boolean | undefined' is not assignable to type 'boolean'.
+  Type 'undefined' is not assignable to type 'boolean'.

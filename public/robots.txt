@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /cart
+Disallow: /cos
+Disallow: /checkout
+Disallow: /payment-success
+
+Sitemap: https://bluehand.ro/sitemap.xml
